@@ -1,0 +1,11 @@
+# Rust build output
+/target
+
+# Owned test fixtures are built locally and are not distributed via git.
+# Regenerate them from tests/fixtures/real-src before running the e2e suite.
+*.apk
+tests/fixtures/real-src/build/
+
+# Local scratch/run directories
+/run-*
+*.log
