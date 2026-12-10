@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARF — Android Recreation Factory</title>
+  <meta name="description" content="Recreate an Android app's behavior from its APK: intake, static analysis, specification, Kotlin/Compose generation, validation. Every stage records evidence; every unknown is carried honestly.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">AR</span>
+        <span class="brand-name">ARF<span class="brand-sub">Android Recreation Factory</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#honesty">Honesty model</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#timeline">Phases</a>
+        <a class="nav-cta" href="https://github.com/dikshant363/arf" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">Rust workspace &middot; offline-first &middot; zero external crates</p>
+        <h1>Recreate an Android app's behavior <span class="accent">from its APK</span> — with evidence, not guesswork.</h1>
+        <p class="hero-lede">
+          ARF runs a full pipeline: intake &rarr; static analysis &rarr; specification &rarr;
+          Kotlin/Compose project generation &rarr; build &rarr; validation. Every stage writes
+          content&#8209;addressed evidence, and every unknown is carried forward honestly — never invented.
+        </p>
+        <div class="hero-badges">
+          <span class="badge badge-green">v0.9.0</span>
+          <span class="badge">Phases 0–9 complete</span>
+          <span class="badge">13 crates</span>
+          <span class="badge">Apache-2.0</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/dikshant363/arf" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="#quickstart">Read the quickstart</a>
+        </div>
+        <div class="hero-flow" aria-hidden="true">
+          <span>APK</span><i>&rarr;</i><span>intake</span><i>&rarr;</i><span>static</span><i>&rarr;</i><span>spec</span><i>&rarr;</i><span>generate</span><i>&rarr;</i><span>validate</span><i>&rarr;</i><span>reports</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>13</strong><span>Rust crates</span></div>
+        <div class="stat"><strong>0</strong><span>external dependencies</span></div>
+        <div class="stat"><strong>8</strong><span>CLI subcommands</span></div>
+        <div class="stat"><strong>10</strong><span>phases delivered</span></div>
+        <div class="stat"><strong>100%</strong><span>claims evidence-backed</span></div>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <h2>The pipeline, stage by stage</h2>
+        <p class="section-lede">Each stage is a crate. Each writes a JSON report and content-addressed evidence into the run directory. Unknowns flow forward through every stage — they are never resolved by guesswork.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-phase">P2</span>
+            <h3>Intake</h3>
+            <p>Bounded zip reader with rejection guards — zip bombs, path slip, CRC errors are rejected as reportable outcomes, never crashes.</p>
+          </article>
+          <article class="card">
+            <span class="card-phase">P3–P4</span>
+            <h3>Static analysis</h3>
+            <p>Pinned jadx decompilation, smali class graph, navigation constants and intent edges, workflow extraction, ground-truth cross-check.</p>
+          </article>
+          <article class="card">
+            <span class="card-phase">P5</span>
+            <h3>Specification</h3>
+            <p><code>spec.json</code>: screens, navigation, features, entities — plus an unknowns ledger with severity, carried verbatim forward.</p>
+          </article>
+          <article class="card">
+            <span class="card-phase">P6</span>
+            <h3>Generation &amp; build</h3>
+            <p>Spec &rarr; Kotlin/Compose project with per-app identity; gradle invoked pinned, no-daemon, with a hard timeout. Decisions ledger included.</p>
+          </article>
+          <article class="card">
+            <span class="card-phase">P7</span>
+            <h3>Validation</h3>
+            <p>Maestro flow synthesis, run loop and repair loop; coverage reports state their blocked counts instead of pretending success.</p>
+          </article>
+          <article class="card">
+            <span class="card-phase">P8</span>
+            <h3>Orchestration</h3>
+            <p>Concurrent multi-APK runs in isolated workspaces; JSONL journal behind a mkdir-atomic lock; bounded retry with error isolation.</p>
+          </article>
+        </div>
+        <div class="reliability-strip">
+          <div>
+            <span class="card-phase">P9</span>
+            <strong>Reliability layer.</strong>
+            Stage markers must parse before a stage counts as DONE; <code>arf resume</code> plans from disk truth only; cleanup audit reaps temp dirs, stale locks and orphaned children; reports are canonicalized so two clean runs digest identically.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honesty model -->
+    <section id="honesty" class="section section-alt">
+      <div class="container">
+        <h2>The honesty model</h2>
+        <p class="section-lede">Three rules that shape every report ARF writes.</p>
+        <div class="cards cards-3">
+          <article class="card">
+            <h3><span class="dot dot-green"></span>Unknowns are UNKNOWN</h3>
+            <p>Unobserved facts are journaled with a reason code and severity — not invented. Example: persistence backend unobserved &rarr; the generated app uses an in-memory data layer, and the decision is recorded in <code>build-report.json</code>.</p>
+          </article>
+          <article class="card">
+            <h3><span class="dot dot-amber"></span>Blocked &ne; failed</h3>
+            <p>No device attached means runtime checks are BLOCKED (exit code 4) — an honest, journaled condition. Coverage reports carry explicit <code>blocked:</code> lines rather than hiding them.</p>
+          </article>
+          <article class="card">
+            <h3><span class="dot dot-blue"></span>Evidence before claims</h3>
+            <p>Every claim cites an evidence id (<code>ev-&lt;hash&gt;</code>); every report names its unknowns. No number in a report exists without a source on disk.</p>
+          </article>
+        </div>
+        <div class="exit-codes">
+          <span class="badge">exit 0 — ok</span>
+          <span class="badge">exit 1 — error</span>
+          <span class="badge">exit 3 — orchestration had an isolated failing sibling run</span>
+          <span class="badge">exit 4 — blocked (journaled, not failed)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quickstart -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <h2>Quickstart</h2>
+        <p class="section-lede">The four commands mirror the end-to-end flow exactly as the e2e harness runs it.</p>
+        <div class="code-block">
+          <div class="code-title">bash</div>
+          <pre><code><span class="c"># 0) one-time environment check (tools, SDK, fixtures)</span>
+arf doctor
+
+<span class="c"># 1) intake: parse the APK, write inventory.json + evidence</span>
+arf intake tests/fixtures/arf-notes-real.apk --run-dir /tmp/arf-run
+
+<span class="c"># 2) spec: jadx decompile &rarr; static report &rarr; spec.json</span>
+arf spec tests/fixtures/arf-notes-real.apk --run-dir /tmp/arf-run \
+    --jadx-home /path/to/jadx-1.5.7
+
+<span class="c"># 3) generate: spec &rarr; Kotlin/Compose project &rarr; gradle build &rarr; APK</span>
+ARF_GRADLE_HOME=/tmp/gradle-home \
+arf generate tests/fixtures/arf-notes-real.apk --run-dir /tmp/arf-run \
+    --jadx-home /path/to/jadx-1.5.7
+
+<span class="c"># 4) validate: generated APK &rarr; maestro flows &rarr; coverage report</span>
+ARF_GRADLE_HOME=/tmp/gradle-home \
+arf validate tests/fixtures/arf-notes-real.apk --run-dir /tmp/arf-run
+
+<span class="c"># multi-APK batch + crash recovery</span>
+arf orchestrate a.apk b.apk --run-dir /tmp/arf-batch
+arf resume tests/fixtures/arf-notes-real.apk --run-dir /tmp/arf-run</code></pre>
+        </div>
+        <p class="section-note">Stages leave <code>inventory.json</code>, <code>spec/spec.json</code>, <code>generated/</code>, <code>build-report.json</code>, <code>maestro-flows/</code> and <code>coverage-report.json</code> in the run directory — all content-addressed under <code>evidence/</code>.</p>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="section section-alt">
+      <div class="container">
+        <h2>Phases 0–9</h2>
+        <p class="section-lede">Built in ten deliberate increments; each phase has an honest report under <code>docs/reports/</code>.</p>
+        <ol class="timeline">
+          <li><span class="tl-tag">0–1</span><strong>Bootstrap</strong> — workspace, schemas, evidence store, security docs, ADR scaffolding.</li>
+          <li><span class="tl-tag">2</span><strong>Intake</strong> — bounded zip reader, inventory, rejection guards, framework detection.</li>
+          <li><span class="tl-tag">3</span><strong>Static analysis</strong> — jadx orchestration + ground-truth extraction.</li>
+          <li><span class="tl-tag">4</span><strong>Workflow discovery</strong> — nav constants, intent edges, workflows from smali.</li>
+          <li><span class="tl-tag">5</span><strong>Specification</strong> — screens, workflows, features, entities + unknowns ledger.</li>
+          <li><span class="tl-tag">6</span><strong>Generation + build</strong> — Kotlin/Compose projects, decisions ledger, pinned gradle.</li>
+          <li><span class="tl-tag">7</span><strong>Validation</strong> — Maestro flows, blocked-not-failed semantics, honest coverage.</li>
+          <li><span class="tl-tag">8</span><strong>Orchestration</strong> — concurrent isolated runs, JSONL journal, error isolation.</li>
+          <li><span class="tl-tag">9</span><strong>Reliability + docs</strong> — resume from disk truth, cleanup audit, full documentation suite.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Built offline-first, in Rust, with zero external crates</h2>
+        <p>External tools are pinned binaries invoked as subprocesses with captured output and timeouts. Every resource is bounded; a cap breach is a reportable outcome, not a hang.</p>
+        <a class="btn btn-primary" href="https://github.com/dikshant363/arf" target="_blank" rel="noopener">Explore the repository</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ARF — Android Recreation Factory</span>
+      <span>Apache-2.0 &middot; <a href="https://github.com/dikshant363/arf" target="_blank" rel="noopener">github.com/dikshant363/arf</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
