@@ -1,0 +1,13 @@
+version: 3.0.3
+apkFileName: arf-notes-real2.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 24
+  targetSdkVersion: 34
+packageInfo:
+  renameManifestPackage: null
+doNotCompress:
+- resources.arsc

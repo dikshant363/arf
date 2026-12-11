@@ -1,0 +1,76 @@
+{
+ "fixture": "arf-notes-real2.apk",
+ "description": "Second owned fixture (P8-02): different package (dev.arf.fixture.tasks) and different navigation style — list -> editor with save/cancel both exiting via finish() (return pattern), plus a stats side screen. Hand-written smali assembled by apktool 3.0.3. Zero jadx decompile errors expected. Ground truth below is what Phase 3 static analysis MUST extract (cross-check target).",
+ "package": "dev.arf.fixture.tasks",
+ "framework_primary": "unknown (no framework markers by design: plain android.app.Activity)",
+ "classes": {
+  "dev.arf.fixture.tasks.TaskListActivity": {
+   "superclass": "android.app.Activity",
+   "kind": "activity",
+   "is_launcher": true,
+   "navigation_constants": {
+    "ROUTE_EDIT": "tasks/edit"
+   },
+   "starts_activities": [
+    "dev.arf.fixture.tasks.TaskEditActivity",
+    "dev.arf.fixture.tasks.StatsActivity"
+   ],
+   "uses_classes": [
+    "dev.arf.fixture.tasks.data.TaskRepository",
+    "dev.arf.fixture.tasks.data.Task"
+   ],
+   "methods": [
+    "onCreate",
+    "openEdit",
+    "openStats"
+   ]
+  },
+  "dev.arf.fixture.tasks.TaskEditActivity": {
+   "superclass": "android.app.Activity",
+   "kind": "activity",
+   "is_launcher": false,
+   "navigation_constants": {
+    "ROUTE_BACK": "tasks/back"
+   },
+   "starts_activities": [],
+   "uses_classes": [
+    "dev.arf.fixture.tasks.data.TaskRepository",
+    "dev.arf.fixture.tasks.data.Task"
+   ],
+   "methods": [
+    "onCreate",
+    "saveTask",
+    "cancelEdit"
+   ]
+  },
+  "dev.arf.fixture.tasks.StatsActivity": {
+   "superclass": "android.app.Activity",
+   "kind": "activity",
+   "is_launcher": false,
+   "starts_activities": [],
+   "uses_classes": [],
+   "methods": [
+    "onCreate"
+   ]
+  },
+  "dev.arf.fixture.tasks.data.TaskRepository": {
+   "superclass": "java.lang.Object",
+   "kind": "plain",
+   "methods": [
+    "loadTasks",
+    "loadTask",
+    "buildTask",
+    "saveTask"
+   ]
+  },
+  "dev.arf.fixture.tasks.data.Task": {
+   "superclass": "java.lang.Object",
+   "kind": "plain",
+   "fields": ["id", "title", "body"],
+   "methods": [
+    "<init>"
+   ]
+  }
+ },
+ "navigation_style": "list -> edit -> (save|cancel) -> back (finish), unlike fixture 1's detail -> about forward chain"
+}

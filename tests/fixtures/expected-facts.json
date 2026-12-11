@@ -1,0 +1,122 @@
+{
+  "fixtures": {
+    "arf-notes-fixture.apk": {
+      "path": "arf-notes-fixture.apk",
+      "sha256": "bd1ca5198a071f254f909227cb6c0d26c9a8fc4d5e74c2bda8a02e0cd41bfb08",
+      "size": 976,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "dex_files": 0,
+        "framework_primary": null,
+        "activities": [
+          "dev.arf.fixture.notes.MainActivity",
+          "dev.arf.fixture.notes.NoteDetailActivity"
+        ],
+        "note": "manifest-only apktool/aapt2 build; no dex (structure fixture)"
+      }
+    },
+    "arf-notes-kotlin-compose.apk": {
+      "path": "arf-notes-kotlin-compose.apk",
+      "sha256": "21f1abb56ba78ac6bf343854ab7f06c1eb84768b952a3a5c4a8b0e8b5629ef97",
+      "size": 2774,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "dex_files": 1,
+        "framework_primary": "kotlin_jetpack_compose",
+        "min_confidence": 0.4,
+        "note": "synthetic dex with Compose markers (not executable)"
+      }
+    },
+    "arf-notes-kotlin-xml.apk": {
+      "path": "arf-notes-kotlin-xml.apk",
+      "sha256": "6e0b03b07785ef0f0696373ab1008eb31042ee49892a54524527f286d91c9ee8",
+      "size": 2710,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "dex_files": 1,
+        "framework_primary": "kotlin_xml_views",
+        "note": "synthetic dex with Kotlin (non-Compose) markers"
+      }
+    },
+    "arf-notes-flutter.apk": {
+      "path": "arf-notes-flutter.apk",
+      "sha256": "e26cc70698b58caa218fbf32a15fca0b1b3a1a178949180fbe39a3aa7311f8b7",
+      "size": 2962,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "framework_primary": "flutter",
+        "min_confidence": 0.9,
+        "note": "flutter markers in dex + native libs"
+      }
+    },
+    "arf-notes-rn.apk": {
+      "path": "arf-notes-rn.apk",
+      "sha256": "ddf40cf86e33215b049a8c6fc28ef5c0f4209d876b01a7e725d0d98e73997988",
+      "size": 2960,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "framework_primary": "react_native",
+        "min_confidence": 0.9,
+        "note": "RN bundle + hermes lib + dex markers"
+      }
+    },
+    "arf-notes-unity.apk": {
+      "path": "arf-notes-unity.apk",
+      "sha256": "e0361b87f515fc66a0e16cc2c8940ae0ea6c1dca559d161088a2d6e956b738c5",
+      "size": 2749,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "framework_primary": "unity",
+        "min_confidence": 0.9,
+        "note": "unity native libs"
+      }
+    },
+    "arf-notes-deflate.apk": {
+      "path": "arf-notes-deflate.apk",
+      "sha256": "396485e21eb60776291b4a54d17f192f04065ddca5b0dc0c0b6a96fa4b69a2d7",
+      "size": 2694,
+      "expect": {
+        "package": "dev.arf.fixture.notes",
+        "dex_files": 1,
+        "framework_primary": "kotlin_jetpack_compose",
+        "note": "deflated dex exercises the inflate path"
+      }
+    },
+    "zip-bomb.apk": {
+      "path": "zip-bomb.apk",
+      "sha256": "4bc60cab06f802ec865234b78de4034c2f6252cb5e052ded8021b3f927f701fe",
+      "size": 144,
+      "expect": {
+        "reject_with": "single entry uncompressed size exceeds limit",
+        "note": "claims 4 GiB uncompressed single entry (u32 max)"
+      }
+    },
+    "traversal.apk": {
+      "path": "traversal.apk",
+      "sha256": "6200e1056202274abc8b20f3eaba8dcc37f835c7cb81e1829140cb2f93e5ea0a",
+      "size": 256,
+      "expect": {
+        "reject_with": "unsafe entry name",
+        "note": "entry name with parent traversal"
+      }
+    },
+    "bad-crc.apk": {
+      "path": "bad-crc.apk",
+      "sha256": "839b1088cf2f75e58204b610652e5fcd2dc6c44c98fbb4827387b4f4e680ad7a",
+      "size": 144,
+      "expect": {
+        "reject_with": "crc mismatch",
+        "note": "manifest payload corrupted"
+      }
+    },
+    "not-a-zip.apk": {
+      "path": "not-a-zip.apk",
+      "sha256": "a1018ba6d462ef4b21a7100fdec2cef06f67bab545b3d3966fa0e4756733f791",
+      "size": 116,
+      "expect": {
+        "reject_with": "not a zip archive",
+        "note": "random bytes"
+      }
+    }
+  }
+}

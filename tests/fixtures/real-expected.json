@@ -1,0 +1,128 @@
+{
+  "fixture": "arf-notes-real.apk",
+  "description": "Real-dex fixture: hand-written smali assembled by apktool 3.0.3 (baksmali). Zero jadx decompile errors. Ground truth below is what Phase 3 static analysis MUST extract (cross-check target).",
+  "package": "dev.arf.fixture.notes",
+  "framework_primary": "unknown (no framework markers by design: plain android.app.Activity)",
+  "classes": {
+    "dev.arf.fixture.notes.MainActivity": {
+      "superclass": "android.app.Activity",
+      "kind": "activity",
+      "is_launcher": true,
+      "navigation_constants": {
+        "ROUTE_DETAIL": "notes/detail"
+      },
+      "starts_activities": [
+        "dev.arf.fixture.notes.NoteDetailActivity",
+        "dev.arf.fixture.notes.AboutActivity"
+      ],
+      "uses_classes": [
+        "dev.arf.fixture.notes.data.NoteRepository",
+        "dev.arf.fixture.notes.data.Note"
+      ],
+      "methods": [
+        "onCreate",
+        "openDetail",
+        "openAbout"
+      ],
+      "writes_intent_extras": [
+        "version"
+      ]
+    },
+    "dev.arf.fixture.notes.NoteDetailActivity": {
+      "superclass": "android.app.Activity",
+      "kind": "activity",
+      "is_launcher": false,
+      "reads_intent_extras": [
+        "note_id"
+      ],
+      "uses_classes": [
+        "dev.arf.fixture.notes.data.NoteRepository"
+      ],
+      "methods": [
+        "onCreate",
+        "openAbout"
+      ],
+      "starts_activities": [
+        "dev.arf.fixture.notes.AboutActivity"
+      ],
+      "writes_intent_extras": [
+        "version"
+      ]
+    },
+    "dev.arf.fixture.notes.data.Note": {
+      "superclass": "java.lang.Object",
+      "kind": "data_model",
+      "fields": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "title",
+          "type": "java.lang.String"
+        },
+        {
+          "name": "body",
+          "type": "java.lang.String"
+        }
+      ],
+      "methods": [
+        "<init>"
+      ]
+    },
+    "dev.arf.fixture.notes.data.NoteRepository": {
+      "superclass": "java.lang.Object",
+      "kind": "data_repository",
+      "methods": [
+        "loadNotes",
+        "loadNote",
+        "saveNote",
+        "deleteNote"
+      ],
+      "returns": {
+        "loadNotes": "java.util.List",
+        "loadNote": "dev.arf.fixture.notes.data.Note"
+      }
+    },
+    "dev.arf.fixture.notes.AboutActivity": {
+      "superclass": "android.app.Activity",
+      "kind": "activity",
+      "is_launcher": false,
+      "methods": [
+        "onCreate"
+      ]
+    }
+  },
+  "navigation": {
+    "route_constants": [
+      {
+        "class": "dev.arf.fixture.notes.MainActivity",
+        "field": "ROUTE_DETAIL",
+        "value": "notes/detail"
+      }
+    ],
+    "intent_transitions": [
+      {
+        "from": "dev.arf.fixture.notes.MainActivity",
+        "to": "dev.arf.fixture.notes.NoteDetailActivity",
+        "extra": "note_id"
+      },
+      {
+        "from": "dev.arf.fixture.notes.NoteDetailActivity",
+        "to": "dev.arf.fixture.notes.AboutActivity",
+        "extra": "version"
+      },
+      {
+        "from": "dev.arf.fixture.notes.MainActivity",
+        "to": "dev.arf.fixture.notes.AboutActivity",
+        "extra": "version"
+      }
+    ]
+  },
+  "coverage": {
+    "dex_class_count": 5,
+    "decompiled_java_count": 5,
+    "expected_decompile_errors": 0
+  },
+  "expected_framework_detection": "no markers -> primary None (honest unknown)"
+}
