@@ -29,7 +29,7 @@ case "$1" in
   --version) echo "Version 1.4.2-fake"; exit 0;;
   devices)
     echo "List of devices attached"
-    echo "emulator-5554 device"
+    echo "emulator-5554	device"
     exit 0;;
 esac
 if [ "$1" = "-s" ]; then
@@ -44,7 +44,7 @@ if [ "$1" = "-s" ]; then
         screencap) exit 0;;
         uiautomator) exit 0;;
       esac
-      ;;
+      exit 0;;
     pull)
       REM="$2"; LOC="$3"
       case "$REM" in
