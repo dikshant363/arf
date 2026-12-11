@@ -215,7 +215,7 @@ mod tests {
         // live: owner = THIS process
         let live = d.join("build-mutex").join("gradle.lockdir");
         std::fs::create_dir_all(&live).unwrap();
-        std::fs::write(live.join("owner.json"), format!("{{"pid": {}}}", std::process::id())).unwrap();
+        std::fs::write(live.join("owner.json"), format!("{{\"pid\": {}}}", std::process::id())).unwrap();
         let r = audit_and_clean(&d);
         assert_eq!(r.stale_locks_removed.len(), 1, "stale removed");
         assert!(stale.exists() == false, "stale dir gone");

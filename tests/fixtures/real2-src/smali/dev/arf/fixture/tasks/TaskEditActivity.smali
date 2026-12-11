@@ -30,7 +30,7 @@
 .method public saveTask(Ljava/lang/String;)V
     .locals 3
     invoke-static {p1}, Ldev/arf/fixture/tasks/data/TaskRepository;->saveTask(Ljava/lang/String;)Z
-    move-result-object v0
+    move-result v0
     invoke-virtual {p0}, Ldev/arf/fixture/tasks/TaskEditActivity;->finish()V
     return-void
 .end method
