@@ -1,0 +1,23 @@
+[package]
+name = "arf-cli"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[[bin]]
+name = "arf"
+path = "src/main.rs"
+
+[dependencies]
+arf-core = { path = "../core" }
+arf-apk-intake = { path = "../apk-intake" }
+arf-static-analysis = { path = "../static-analysis" }
+arf-device-integration = { path = "../device-integration" }
+arf-workflow-discovery = { path = "../workflow-discovery" }
+arf-specification = { path = "../specification" }
+arf-project-generator = { path = "../project-generator" }
+arf-build-orchestration = { path = "../build-orchestration" }
+arf-validation = { path = "../validation" }
+arf-orchestration = { path = "../orchestration" }
+arf-reliability = { path = "../reliability" }
+arf-framework-detection = { path = "../framework-detection" }
