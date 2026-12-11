@@ -7,7 +7,7 @@ forward honestly — never guessed.
 
 **Status:** Phases 0–9 complete (`docs/reports/phase*-report.md`).
 
-[![Overview site](https://img.shields.io/badge/overview-site%20%2F%20docs-3ddc84)](site/index.html)
+[![Live overview](https://img.shields.io/badge/docs-site-3ddc84)](https://arf-dikshant363.vercel.app)
 
 ## Documentation
 

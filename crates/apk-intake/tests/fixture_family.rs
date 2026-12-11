@@ -141,3 +141,4 @@ fn intake_is_deterministic() {
     assert_eq!(a.manifest.package, b.manifest.package);
     assert_eq!(a.zip_facts.entry_count, b.zip_facts.entry_count);
 }
+
