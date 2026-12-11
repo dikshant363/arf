@@ -16,6 +16,23 @@ use arf_core::{iso8601_now, EvidenceId, RunId, Sha256};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
+/// Pinned jadx home: `--jadx-home` flag > `ARF_JADX_HOME` env > dev-layout
+/// default. Same default as before — the env var exists so fresh checkouts
+/// (CI, other machines) can point at their own pinned install instead of
+/// the original author's absolute path.
+fn default_jadx_home() -> PathBuf {
+    std::env::var_os("ARF_JADX_HOME")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/home/z/my-project/research/tools/jadx-1.5.7"))
+}
+
+/// Pinned maestro home: `ARF_MAESTRO_HOME` env > dev-layout default.
+fn default_maestro_home() -> PathBuf {
+    std::env::var_os("ARF_MAESTRO_HOME")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/home/z/my-project/research/tools/maestro/maestro"))
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
@@ -777,7 +794,7 @@ fn run_static(
     }
     let jadx_home = jadx_home
         .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| PathBuf::from("/home/z/my-project/research/tools/jadx-1.5.7"));
+        .unwrap_or_else(default_jadx_home);
 
     // 1) intake (reuse Phase 2 machinery; inventory.json also written)
     let mut code = run_intake(apk, run_dir, None)?;
@@ -989,8 +1006,8 @@ fn shorten(s: &str, n: usize) -> String {
 fn run_doctor(run_dir: Option<&Path>) -> Result<i32, String> {
     use arf_device_integration::doctor::probe_environment;
 
-    let maestro_home = PathBuf::from("/home/z/my-project/research/tools/maestro/maestro");
-    let jadx_home = PathBuf::from("/home/z/my-project/research/tools/jadx-1.5.7");
+    let maestro_home = default_maestro_home();
+    let jadx_home = default_jadx_home();
     let report = probe_environment(&maestro_home, &jadx_home);
     let now = arf_core::iso8601_now();
 
@@ -1037,8 +1054,8 @@ fn run_explore(apk: &Path, run_dir: Option<&Path>) -> Result<i32, String> {
     }
 
     // environment first: doctor decides device availability
-    let maestro_home = PathBuf::from("/home/z/my-project/research/tools/maestro/maestro");
-    let jadx_home = PathBuf::from("/home/z/my-project/research/tools/jadx-1.5.7");
+    let maestro_home = default_maestro_home();
+    let jadx_home = default_jadx_home();
     let env = probe_environment(&maestro_home, &jadx_home);
     let now = arf_core::iso8601_now();
 
@@ -1315,7 +1332,7 @@ fn run_spec(apk: &Path, run_dir: Option<&Path>, jadx_home: Option<&Path>) -> Res
     }
     let jadx_home = jadx_home
         .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| PathBuf::from("/home/z/my-project/research/tools/jadx-1.5.7"));
+        .unwrap_or_else(default_jadx_home);
 
     // intake facts
     let result = arf_apk_intake::intake(apk, &arf_apk_intake::IntakeLimits::default())
@@ -1760,7 +1777,7 @@ fn run_validate(apk: &Path, run_dir: Option<&Path>, jadx_home: Option<&Path>) ->
         .map_err(|e| format!("flow write: {e}"))?;
 
     // 3) run the flows: REAL maestro against the real no-device sandbox
-    let maestro_home = PathBuf::from("/home/z/my-project/research/tools/maestro/maestro");
+    let maestro_home = default_maestro_home();
     let runner = arf_device_integration::maestro::MaestroRunner {
         maestro_home: maestro_home.clone(),
         timeout: std::time::Duration::from_secs(300),
@@ -1983,7 +2000,7 @@ fn run_orchestrate(apks: &[PathBuf], run_dir: Option<&Path>, jadx_home: Option<&
     let exe = std::env::current_exe().map_err(|e| format!("self exe: {e}"))?;
     let jadx = jadx_home
         .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| PathBuf::from("/home/z/my-project/research/tools/jadx-1.5.7"));
+        .unwrap_or_else(default_jadx_home);
     let gradle_shared = std::env::var("ARF_GRADLE_HOME").unwrap_or_else(|_| "/tmp/gradle-home".into());
     // per-run GRADLE_USER_HOME: concurrent gradle builds must not share
     // the same cache/daemon registry (daemon disappeared / lock fights).
