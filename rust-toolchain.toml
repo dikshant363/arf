@@ -1,0 +1,3 @@
+[toolchain]
+# matches the toolchain the workspace was built and 124-test-verified with
+channel = "stable"

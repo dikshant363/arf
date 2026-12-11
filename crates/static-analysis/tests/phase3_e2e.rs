@@ -66,11 +66,11 @@ fn real_fixture_full_extraction() {
     assert_eq!(scan.data_layer().len(), 2, "Note + NoteRepository");
     assert_eq!(
         scan.route_constants(),
-        vec![(
-            "dev.arf.fixture.notes.MainActivity".to_string(),
+        vec![
+            ("dev.arf.fixture.notes.MainActivity".to_string(),
             "ROUTE_DETAIL".to_string(),
-            "notes/detail".to_string()
-        )]
+            "notes/detail".to_string())
+        ]
     );
     // 3 transitions now: main->detail, main->about, detail->about
     assert_eq!(scan.transitions().len(), 3);
@@ -156,7 +156,14 @@ fn synthetic_dex_fixture_never_silent_success() {
 }
 
 /// jadx pin verification on the real jar (fast guard for the whole suite).
+/// Skipped when the pinned tool install is absent (e.g. fresh checkout,
+/// CI without the research/tools layout) — the ToolMissing path itself
+/// is covered by the synthetic-fixture test below.
 #[test]
 fn jadx_pin_verifies() {
+    if !jadx_home().join("lib").join("jadx-1.5.7-all.jar").exists() {
+        eprintln!("jadx install missing; skipping pin check");
+        return;
+    }
     assert!(jadx::verify_pin(&jadx_home()).is_ok());
 }

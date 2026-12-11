@@ -10,6 +10,13 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
+      # NOTE: this workflow runs when the template is copied out as a repo
+      # root (what the project generator produces); inside the arf repo it
+      # is inert (GitHub only reads .github/workflows at the repo root) and
+      # the root ci.yml covers the template build via setup-gradle.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
       - run: gradle :app:assembleDebug --no-daemon --warning-mode all
       - uses: actions/upload-artifact@v4
         with:

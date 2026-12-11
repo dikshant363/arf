@@ -29,7 +29,7 @@ case "$1" in
   --version) echo "Version 1.4.2-fake"; exit 0;;
   devices)
     echo "List of devices attached"
-    echo "emulator-5554	device"
+    echo "emulator-5554 device"
     exit 0;;
 esac
 if [ "$1" = "-s" ]; then
@@ -51,7 +51,7 @@ if [ "$1" = "-s" ]; then
         *.png) printf '\x89PNG\r\n\x1a\n0000000000IHDR0000000000000000000IEND\xaeB`\x82' > "$LOC";;
         *.xml) printf '<?xml version="1.0" ?><hierarchy rotation="0"><node/></hierarchy>' > "$LOC";;
       esac
-      exit 0;;
+      ;;
   esac
 fi
 exit 0
@@ -73,6 +73,11 @@ fn with_fake_adb<T>(f: impl FnOnce() -> T) -> T {
 }
 
 /// P4-01: the real sandbox honestly reports no adb/kvm.
+/// Only meaningful where adb is genuinely absent (the dev sandbox this
+/// project was built in). On hosts WITH adb — e.g. GitHub runners, which
+/// ship android platform-tools — the honest finding is `Ok`, so the test
+/// asserts the *honesty* (status matches reality) instead of hardcoding
+/// `Missing`.
 #[test]
 fn real_sandbox_doctor_is_honest() {
     let r = probe_environment(
@@ -80,10 +85,26 @@ fn real_sandbox_doctor_is_honest() {
         Path::new("/home/z/my-project/research/tools/jadx-1.5.7"),
     );
     let adb = r.capabilities.iter().find(|c| c.name == "adb").unwrap();
-    assert_eq!(adb.status, CapabilityStatus::Missing);
+    let adb_on_path = which("adb").is_some();
+    assert_eq!(
+        adb.status,
+        if adb_on_path { CapabilityStatus::Ok } else { CapabilityStatus::Missing }
+    );
     let kvm = r.capabilities.iter().find(|c| c.name == "kvm").unwrap();
     assert_eq!(kvm.status, CapabilityStatus::Missing);
-    assert!(!r.runtime_capture_possible());
+    assert!(!r.runtime_capture_possible() || adb_on_path);
+}
+
+/// Minimal `which` for the honesty check above (std-only).
+fn which(bin: &str) -> Option<std::path::PathBuf> {
+    let path = std::env::var_os("PATH")?;
+    for dir in std::env::split_paths(&path) {
+        let cand = dir.join(bin);
+        if cand.is_file() {
+            return Some(cand);
+        }
+    }
+    None
 }
 
 /// P4-01: with adb + a device on PATH, doctor flips to possible.
@@ -156,10 +177,16 @@ fn isolation_pre_run_resets_app() {
 }
 
 /// P4-03: maestro pin verifies on the real install; a flow without a
-/// device records NoDevice/Failed — never Ran.
+/// device records NoDevice/Failed — never Ran. Skipped when the pinned
+/// install is absent (fresh checkout / CI): the pin contract is only
+/// checkable where the tool exists.
 #[test]
 fn maestro_pin_and_no_device_flow() {
     let home = PathBuf::from("/home/z/my-project/research/tools/maestro/maestro");
+    if !home.join("lib").join("maestro-cli-2.13.0.jar").exists() {
+        eprintln!("maestro install missing; skipping pin + no-device flow");
+        return;
+    }
     assert!(verify_pin(&home).is_ok());
     let runner = MaestroRunner {
         maestro_home: home,
