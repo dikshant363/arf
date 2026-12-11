@@ -44,14 +44,14 @@ if [ "$1" = "-s" ]; then
         screencap) exit 0;;
         uiautomator) exit 0;;
       esac
-      exit 0;;
+      ;;
     pull)
       REM="$2"; LOC="$3"
       case "$REM" in
         *.png) printf '\x89PNG\r\n\x1a\n0000000000IHDR0000000000000000000IEND\xaeB`\x82' > "$LOC";;
         *.xml) printf '<?xml version="1.0" ?><hierarchy rotation="0"><node/></hierarchy>' > "$LOC";;
       esac
-      ;;
+      exit 0;;
   esac
 fi
 exit 0

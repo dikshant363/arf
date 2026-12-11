@@ -66,11 +66,11 @@ fn real_fixture_full_extraction() {
     assert_eq!(scan.data_layer().len(), 2, "Note + NoteRepository");
     assert_eq!(
         scan.route_constants(),
-        vec![
-            ("dev.arf.fixture.notes.MainActivity".to_string(),
+        vec![(
+            "dev.arf.fixture.notes.MainActivity".to_string(),
             "ROUTE_DETAIL".to_string(),
-            "notes/detail".to_string())
-        ]
+            "notes/detail".to_string()
+        )]
     );
     // 3 transitions now: main->detail, main->about, detail->about
     assert_eq!(scan.transitions().len(), 3);
