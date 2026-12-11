@@ -1,0 +1,17 @@
+name: arf-template-ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: gradle :app:assembleDebug --no-daemon --warning-mode all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arf-template-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
