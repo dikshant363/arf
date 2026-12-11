@@ -1,0 +1,10 @@
+[package]
+name = "arf-specification"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+arf-core = { path = "../core" }
+arf-static-analysis = { path = "../static-analysis" }
+arf-workflow-discovery = { path = "../workflow-discovery" }
