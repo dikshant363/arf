@@ -4,7 +4,7 @@ Recreate an Android app's behavior from its APK: intake → static analysis →
 specification → Kotlin/Compose project generation → build → validation. Every
 stage records content-addressed evidence, and every unknown is carried
 forward honestly — never guessed.
-
+[![Architecture diagram of dikshant363/arf](https://gitdiagram.com/dikshant363/arf/diagram.png)](https://gitdiagram.com/dikshant363/arf?utm_source=readme&utm_medium=picture)
 **Status:** Phases 0–9 complete (`docs/reports/phase*-report.md`).
 
 [![Live overview](https://img.shields.io/badge/docs-site-3ddc84)](https://arf-dikshant363.vercel.app)
