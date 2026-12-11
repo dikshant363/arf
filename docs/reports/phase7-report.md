@@ -29,7 +29,6 @@ Nothing is scored that was not observed.
 ### P7-02 — Visual comparison engine (`visual.rs`, zero deps)
 
 Quantified metrics on raw RGBA buffers, per the strategy doc §12.3 (pixel alignment, SSIM, histogram):
-
 - `pixel_identity`, `diff_ratio` (tolerance 2/255/channel), per-channel `histogram_similarity` (Pearson), `ssim` (mean over 8×8 windows, Wang 2004 constants) on Rec.601 luma.
 - Structural comparison: label-set coverage + mean IoU over matched elements (view-hierarchy vs Compose-tree heuristic the doc allows).
 - **Diff images as PPM evidence**: red where beyond tolerance, green within.
@@ -60,7 +59,7 @@ Harness detail: both fixture workflows have flows with every trigger tapped, eve
 ## 4. Task status vs TASKS.md Phase 7
 
 | ID | Task | Status | Notes |
-|---|---|---|
+|---|---|---|---|
 | P7-01 | crates/validation — testing | **DONE** (no-device form) | ≥2 flows generated & run; runs blocked by the sandbox are recorded as blocked with real stderr; failing-run→discrepancy path proven by integration tests |
 | P7-02 | Visual comparison | **DONE** (engine) | Quantified pixel/histogram/SSIM + structural IoU + PPM diff evidence; the on-device pair pipeline is blocked by no original screenshots (Phase 4) — recorded, not scored |
 | P7-03 | Discrepancy repair loop | **DONE** | Bounded (3), each iteration recorded, no-progress terminal case, final gaps listed verbatim |

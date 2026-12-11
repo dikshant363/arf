@@ -62,7 +62,7 @@ Mid-run defects caught and fixed by the harness/tests:
 ## 4. Task status vs TASKS.md Phase 6
 
 | ID | Task | Status | Notes |
-|---|---|---|
+|---|---|---|---|
 | P6-01 | templates/android-kotlin-compose | **DONE** | Builds standalone, zero warnings, APK produced; CI workflow included |
 | P6-02 | crates/project-generator | **DONE** | Fixture project compiles; provenance comments on generated code; clean-room test green; no original code/assets copied |
 | P6-03 | crates/build-orchestration | **DONE** | Fixture project builds an APK; log + artifact digests recorded in build-report.json |

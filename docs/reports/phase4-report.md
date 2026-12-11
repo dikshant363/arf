@@ -56,7 +56,7 @@ The maestro no-device behavior was verified **live** (not simulated): running an
 ## 4. Task status vs TASKS.md Phase 4
 
 | ID | Task | Status | Notes |
-|---|---|---|
+|---|---|---|---|
 | P4-01 | Runtime env spec + provisioning | **DONE** | `arf doctor` reports each requirement with versions/digests; Phase 4 env absence recorded ("sandbox had no KVM/adb") exactly as the acceptance criterion asked |
 | P4-02 | integrations/adb | **DONE** (code + deterministic verification) | Device harness implemented (install/launch/dump/screencap/traversal); in-sandbox capture impossible → blocked; chain verified via fake-adb integration test, outputs labeled as fake-device runs |
 | P4-03 | integrations/maestro | **DONE** | Pinned 2.13.0, `MAESTRO_CLI_NO_ANALYTICS=1`, flow runner + result capture; no-device run recorded honestly (live-verified) |

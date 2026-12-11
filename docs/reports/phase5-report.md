@@ -55,7 +55,7 @@ Mid-run defects caught and fixed by the harness/tests themselves:
 ## 4. Task status vs TASKS.md Phase 5
 
 | ID | Task | Status | Notes |
-|---|---|---|
+|---|---|---|---|
 | P5-01 | crates/workflow-discovery | **DONE** | Fixture yields 3 screens + 2 workflows with evidence-linked nodes (acceptance met: ≥3/≥2) |
 | P5-02 | crates/specification | **DONE** | Spec validates against schemas; every element carries evidence refs; unobserved behaviors (runtime layout, persistence backend, framework) appear as unknowns |
 

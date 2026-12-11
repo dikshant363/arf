@@ -55,7 +55,6 @@ Failure-injection tests: leaked temp dir removed; stale lock reclaimed + live lo
 ## 4. Task status vs TASKS.md Phase 9
 
 | ID | Task | Status |
-|---|---|
 |---|---|---|
 | P9-01 | Crash/resume hardening | **DONE** — kill at any stage boundary, `arf resume` completes the run without trusting corrupted state (torn markers re-run) |
 | P9-02 | Resource cleanup audit | **DONE** — failure-injection-tested (temp dirs, stale/live locks, orphaned+ zombie processes); enumerated, nothing leaks |

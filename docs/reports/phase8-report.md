@@ -44,7 +44,6 @@ Harness assertions: journal wall-clock **overlap** of the two good runs (concurr
 ## 4. Task status vs TASKS.md Phase 8
 
 | ID | Task | Status |
-|---|---|
 |---|---|---|
 | P8-01 | Run isolation | **DONE** — concurrent runs, per-run workspaces, lock-serialized shared state, non-interleaved outputs (per-run log capture + journal line integrity) |
 | P8-02 | Second target app | **DONE** — `arf-notes-real2.apk` (different package + navigation style) passes the full unchanged pipeline concurrently with fixture1 |
