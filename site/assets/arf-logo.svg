@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">ARF — Android Recreation Factory</title>
+  <desc id="desc">An angular A-shaped mark with a circular recreation path and a pixel node.</desc>
+  <defs>
+    <linearGradient id="g" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63F0A0"/>
+      <stop offset="1" stop-color="#1FA765"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="#0D1715" stroke="#254333" stroke-width="2"/>
+  <path d="M31 91 59.2 31.8a5.3 5.3 0 0 1 9.6 0L97 91" fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 75h39" fill="none" stroke="#DDFBEA" stroke-width="8" stroke-linecap="round"/>
+  <path d="M87 35a29 29 0 0 1 16 25" fill="none" stroke="#DDFBEA" stroke-width="5" stroke-linecap="round"/>
+  <path d="m96 53 7 7 7-7" fill="none" stroke="#DDFBEA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="23" y="92" width="13" height="13" rx="3" fill="#63F0A0"/>
+  <rect x="92" y="92" width="13" height="13" rx="3" fill="#63F0A0"/>
+</svg>
