@@ -46,10 +46,11 @@ code {
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
 .brand-mark {
-  display: grid; place-items: center;
-  width: 36px; height: 36px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--green), #1fa765);
-  color: #05130b; font-weight: 800; font-size: 14px; letter-spacing: 0.5px;
+  display: block;
+  width: 42px; height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(61, 220, 132, 0.16));
 }
 .brand-name { font-weight: 700; font-size: 18px; letter-spacing: 0.3px; display: flex; flex-direction: column; line-height: 1.15; }
 .brand-sub { font-weight: 400; font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.8px; text-transform: uppercase; }
